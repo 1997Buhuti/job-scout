@@ -2,8 +2,8 @@
 /**
  * Manual trigger for the job-scout scheduler pipeline for a specific user.
  *
- * Usage: npx ts-node scripts/triggerJobScout.ts [email]
- * Example: npx ts-node scripts/triggerJobScout.ts dp.manakal82@gmail.com
+ * Usage: npx ts-node scripts/triggerJobScout.ts <email>
+ * Example: npx ts-node scripts/triggerJobScout.ts user@example.com
  *
  * Runs the full pipeline:
  * - B5: Scrape jobs from all configured portals
@@ -20,7 +20,7 @@ import { DynamoDBClient, ScanCommand } from '@aws-sdk/client-dynamodb';
 import type { UserProfile } from '../src/modules/profileModule/getProfile/types';
 import { runSchedulerPipelineForUser } from '../src/modules/schedulerModule/runUserPipeline/runSchedulerPipelineForUser';
 
-const DEFAULT_TEST_USER_EMAIL = 'dp.manakal82@gmail.com';
+const DEFAULT_TEST_USER_EMAIL = 'test@gmail.com';
 const REGION = process.env.AWS_REGION || 'us-east-1';
 const STAGE = process.env.STAGE || 'dev';
 const AWS_PROFILE = process.env.AWS_PROFILE || 'dev-manakal';
@@ -91,7 +91,12 @@ async function findUserByEmail(email: string): Promise<UserProfile | null> {
 
 async function main() {
   const args = process.argv.slice(2);
-  const email = args[0] || DEFAULT_TEST_USER_EMAIL;
+  const email = args[0];
+
+  if (!email) {
+    console.error('Usage: npx tsx scripts/triggerJobScout.ts <email>');
+    process.exit(1);
+  }
 
   console.log('='.repeat(60));
   console.log('Job Scout - Manual Pipeline Trigger');
