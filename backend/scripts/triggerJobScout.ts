@@ -20,7 +20,6 @@ import { DynamoDBClient, ScanCommand } from '@aws-sdk/client-dynamodb';
 import type { UserProfile } from '../src/modules/profileModule/getProfile/types';
 import { runSchedulerPipelineForUser } from '../src/modules/schedulerModule/runUserPipeline/runSchedulerPipelineForUser';
 
-const DEFAULT_TEST_USER_EMAIL = 'test@gmail.com';
 const REGION = process.env.AWS_REGION || 'us-east-1';
 const STAGE = process.env.STAGE || 'dev';
 const AWS_PROFILE = process.env.AWS_PROFILE || 'dev-manakal';
